@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador Craig – Arena 9BII</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <h1>SIMULADOR CRAIG</h1>
+    <p class="sub">Arena 9BII · Campo Ogarrio</p>
+    <button class="nav active" data-view="home">Inicio</button>
+    <button class="nav" data-view="inputs">Datos</button>
+    <button class="nav" data-view="sim">Simulación</button>
+    <button class="nav" data-view="results">Resultados</button>
+    <button class="nav" data-view="graphs">Gráficos</button>
+  </aside>
+
+  <main class="content">
+    <section id="home" class="view active card big">
+      <h2>Método de Craig–Geffen–Morse</h2>
+      <p>Aplicación interactiva para análisis de inyección de agua.</p>
+      <p class="info">Los resultados solo se generan al ejecutar una simulación.</p>
+    </section>
+
+    <section id="inputs" class="view">
+      <h2>Parámetros del yacimiento</h2>
+      <div class="grid">
+        <label>Porosidad φ<input id="phi" value="0.216"></label>
+        <label>Área (acres)<input id="area" value="44"></label>
+        <label>Espesor (ft)<input id="h" value="25"></label>
+        <label>Sw inicial<input id="sw_i" value="0.357"></label>
+        <label>Sw breakthrough<input id="sw_bt" value="0.75"></label>
+        <label>μ aceite (cp)<input id="mu_o" value="2.5"></label>
+        <label>μ agua (cp)<input id="mu_w" value="0.6"></label>
+        <label>Gasto I (bbl/d)<input id="q1" value="24600"></label>
+        <label>Gasto II (bbl/d)<input id="q2" value="16000"></label>
+        <label>Gasto III (bbl/d)<input id="q3" value="8000"></label>
+      </div>
+    </section>
+
+    <section id="sim" class="view">
+      <h2>Simulación</h2>
+      <div class="controls">
+        <select id="scenario">
+          <option value="1">Gasto I</option>
+          <option value="2">Gasto II</option>
+          <option value="3">Gasto III</option>
+        </select>
+        <input id="days" value="365">
+        <button id="run">Simular</button>
+      </div>
+      <table>
+        <thead><tr><th>Día</th><th>Sw</th><th>Producción acumulada (bbl)</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </section>
+
+    <section id="results" class="view card">
+      <h2>Resultados</h2>
+      <div id="results-box" class="placeholder">
+        Ejecutá una simulación para ver resultados.
+      </div>
+    </section>
+
+    <section id="graphs" class="view card">
+      <h2>Producción acumulada</h2>
+      <canvas id="chart"></canvas>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
